@@ -4,6 +4,7 @@
   "private": true,
   "description": "A browser-based social media image and video content generator with upload and Google Drive Picker support.",
   "scripts": {
+    "build": "node build.js",
     "start": "node server.js"
   }
 }

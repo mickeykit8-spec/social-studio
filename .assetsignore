@@ -1,0 +1,8 @@
+node_modules
+.git
+.codex-git
+.github
+server.js
+build.js
+package.json
+package-lock.json
