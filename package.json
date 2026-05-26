@@ -1,0 +1,9 @@
+{
+  "name": "social-media-content-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based social media image and video content generator with upload and Google Drive Picker support.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Social Media Content Generator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="Social media content generator">
+        <aside class="panel controls">
+          <div class="brand">
+            <div class="mark">S</div>
+            <div>
+              <h1>Social Studio</h1>
+              <p>Create launch-ready posts from your own media.</p>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-head">
+              <h2>Media</h2>
+              <span id="mediaStatus">No file selected</span>
+            </div>
+            <label class="dropzone" for="fileInput">
+              <input id="fileInput" type="file" accept="image/*,video/*">
+              <span class="drop-icon">+</span>
+              <strong>Upload image or video</strong>
+              <small>PNG, JPG, WebP, MP4, or WebM</small>
+            </label>
+            <button id="driveButton" class="secondary" type="button">Connect Google Drive</button>
+          </div>
+
+          <details class="drive-settings">
+            <summary>Google Drive setup</summary>
+            <label>
+              Google API key
+              <input id="apiKey" type="password" autocomplete="off" placeholder="AIza...">
+            </label>
+            <label>
+              OAuth client ID
+              <input id="clientId" type="password" autocomplete="off" placeholder="...apps.googleusercontent.com">
+            </label>
+            <p>Use your Google Cloud Picker API key and OAuth Client ID to choose Drive files directly in the browser.</p>
+          </details>
+
+          <div class="group">
+            <div class="group-head">
+              <h2>Campaign</h2>
+            </div>
+            <label>
+              Brand or creator
+              <input id="brandInput" type="text" value="Luna Studio" maxlength="40">
+            </label>
+            <label>
+              Offer or topic
+              <textarea id="topicInput" rows="3" maxlength="140">New product drop for busy creators</textarea>
+            </label>
+            <label>
+              Platform
+              <select id="platformInput">
+                <option>Instagram</option>
+                <option>TikTok</option>
+                <option>LinkedIn</option>
+                <option>Facebook</option>
+                <option>YouTube Shorts</option>
+                <option>X</option>
+              </select>
+            </label>
+            <label>
+              Tone
+              <select id="toneInput">
+                <option>Trendy</option>
+                <option>Bold</option>
+                <option>Friendly</option>
+                <option>Premium</option>
+                <option>Educational</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="group">
+            <div class="group-head">
+              <h2>Format</h2>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Output format">
+              <button class="active" data-format="image" type="button">Image</button>
+              <button data-format="video" type="button">Video</button>
+            </div>
+            <label>
+              Size
+              <select id="sizeInput">
+                <option value="1080x1350">Instagram portrait 4:5</option>
+                <option value="1080x1920">Story/Reel 9:16</option>
+                <option value="1080x1080">Square 1:1</option>
+                <option value="1200x627">LinkedIn/Facebook 1.91:1</option>
+              </select>
+            </label>
+          </div>
+
+          <button id="generateButton" class="primary" type="button">Generate Content</button>
+        </aside>
+
+        <section class="stage">
+          <div class="topbar">
+            <div>
+              <h2>Preview</h2>
+              <p id="previewMeta">Choose media, then generate a post.</p>
+            </div>
+            <div class="actions">
+              <button id="downloadImageButton" type="button" title="Download image">Download PNG</button>
+              <button id="downloadVideoButton" type="button" title="Download video">Download WebM</button>
+            </div>
+          </div>
+
+          <div class="preview-wrap">
+            <canvas id="canvas" width="1080" height="1350"></canvas>
+            <video id="sourceVideo" muted playsinline hidden></video>
+          </div>
+
+          <div class="caption-panel">
+            <div class="caption-head">
+              <h2>Trending caption</h2>
+              <button id="copyCaptionButton" type="button">Copy</button>
+            </div>
+            <p id="captionOutput">Your generated caption will appear here.</p>
+            <div id="hashtagOutput" class="hashtags"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://apis.google.com/js/api.js" async defer></script>
+    <script src="app.js"></script>
+  </body>
+</html>
